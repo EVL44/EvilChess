@@ -1031,4 +1031,229 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextPuzzle => 'اللغز التالي';
+
+  @override
+  String get playOnline => 'العب عبر الإنترنت';
+
+  @override
+  String get playOnlineBody => 'اختر نظام الوقت وسنجد لك منافسًا.';
+
+  @override
+  String get signInToPlayOnline => 'سجّل الدخول للعب ضد لاعبين آخرين.';
+
+  @override
+  String get rated => 'مصنّفة';
+
+  @override
+  String get casual => 'ودّية';
+
+  @override
+  String seekingOpponent(String tc) {
+    return 'جارٍ البحث عن منافس · $tc';
+  }
+
+  @override
+  String get challengeFriend => 'تحدَّ صديقًا';
+
+  @override
+  String get createChallenge => 'أنشئ الرابط';
+
+  @override
+  String get challengeLinkHelp =>
+      'أرسل هذا الرابط إلى صديقك. تبدأ المباراة عندما يفتحه.';
+
+  @override
+  String get copyLink => 'انسخ الرابط';
+
+  @override
+  String get linkCopied => 'تم نسخ الرابط';
+
+  @override
+  String get waitingForFriend => 'في انتظار صديقك…';
+
+  @override
+  String get openChallengeHint => 'الصق رابط التحدي';
+
+  @override
+  String get open => 'افتح';
+
+  @override
+  String get timeControl => 'نظام الوقت';
+
+  @override
+  String get friends => 'الأصدقاء';
+
+  @override
+  String get noFriends => 'لا أصدقاء بعد. أضف لاعبين من مبارياتهم.';
+
+  @override
+  String get challenge => 'تحدَّ';
+
+  @override
+  String get addFriend => 'أضف صديقًا';
+
+  @override
+  String get removeFriend => 'أزل من الأصدقاء';
+
+  @override
+  String get friendAdded => 'أُضيف إلى أصدقائك';
+
+  @override
+  String get isOnline => 'متصل';
+
+  @override
+  String get isPlaying => 'يلعب';
+
+  @override
+  String get watch => 'شاهد';
+
+  @override
+  String get watchLive => 'مباريات مباشرة';
+
+  @override
+  String get noLiveGames => 'لا أحد يلعب الآن.';
+
+  @override
+  String get playBots => 'العب ضد الروبوتات';
+
+  @override
+  String incomingChallenge(String name, String tc) {
+    return '$name يتحداك · $tc';
+  }
+
+  @override
+  String challengeFrom(String name) {
+    return '$name يتحداك';
+  }
+
+  @override
+  String get acceptChallenge => 'اقبل';
+
+  @override
+  String get challengeGone => 'هذا التحدي لم يعد متاحًا.';
+
+  @override
+  String get ownChallenge => 'هذا رابط تحديك. أرسله إلى صديق.';
+
+  @override
+  String get abort => 'ألغِ المباراة';
+
+  @override
+  String get offerDraw => 'اعرض التعادل';
+
+  @override
+  String get drawOfferSent => 'تم عرض التعادل';
+
+  @override
+  String get opponentOffersDraw => 'منافسك يعرض التعادل';
+
+  @override
+  String get opponentWantsRematch => 'منافسك يريد مباراة ثأرية';
+
+  @override
+  String get rematchOffered => 'تم عرض مباراة ثأرية';
+
+  @override
+  String get accept => 'اقبل';
+
+  @override
+  String get decline => 'ارفض';
+
+  @override
+  String get reconnecting => 'جارٍ إعادة الاتصال…';
+
+  @override
+  String opponentLeft(String name, int seconds) {
+    return 'غادر $name المباراة. سيخسر خلال $seconds ث ما لم يعد.';
+  }
+
+  @override
+  String firstMoveCountdown(int seconds) {
+    return 'العب نقلتك الأولى: $seconds ث';
+  }
+
+  @override
+  String get whiteWins => 'فاز الأبيض';
+
+  @override
+  String get blackWins => 'فاز الأسود';
+
+  @override
+  String get endTimeout => 'انتهى الوقت';
+
+  @override
+  String get endAgreement => 'تعادل بالاتفاق';
+
+  @override
+  String get endAbandoned => 'غادر المنافس';
+
+  @override
+  String get gameAborted => 'أُلغيت المباراة';
+
+  @override
+  String get watching => 'مشاهدة';
+
+  @override
+  String get moveRejected => 'لم تُقبل هذه النقلة.';
+
+  @override
+  String get chat => 'الدردشة';
+
+  @override
+  String get chatHint => 'قل شيئًا لطيفًا';
+
+  @override
+  String get send => 'أرسل';
+
+  @override
+  String get muteChat => 'اكتم الدردشة';
+
+  @override
+  String get unmuteChat => 'أظهر الدردشة';
+
+  @override
+  String get chatIsMuted => 'الدردشة مكتومة.';
+
+  @override
+  String reportPlayer(String name) {
+    return 'أبلغ عن $name';
+  }
+
+  @override
+  String get reportCheat => 'غش';
+
+  @override
+  String get reportAbuse => 'كلام مسيء';
+
+  @override
+  String get reportStalling => 'المماطلة';
+
+  @override
+  String get reportBoost => 'التلاعب بالتصنيف';
+
+  @override
+  String get reportOther => 'أخرى';
+
+  @override
+  String get reportNoteHint => 'ماذا حدث؟ (اختياري)';
+
+  @override
+  String get reportSend => 'أرسل البلاغ';
+
+  @override
+  String get reportSent => 'شكرًا. سنراجع الأمر.';
+
+  @override
+  String get ratingsTitle => 'التصنيفات';
+
+  @override
+  String gamesPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مباريات',
+      one: 'مباراة واحدة',
+    );
+    return '$_temp0';
+  }
 }

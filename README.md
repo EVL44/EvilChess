@@ -22,7 +22,8 @@ Why the split licence: see [docs/adr/0001-licensing.md](docs/adr/0001-licensing.
 | 2 | Reports + puzzles from my mistakes | ✅ done |
 | 3 | Bots: 8 personalities, hints, takebacks, rematch, post-game review | ✅ done |
 | 4 | Accounts, sync, server-side imports, rated puzzles, Puzzle Rush, daily puzzle | ✅ done (Google/Apple need keys) |
-| 5 | Online play | next |
+| 5 | Online play: pairing, clocks, premoves, challenges, friends, chat, spectating, ratings | ✅ done |
+| 6 | Pro | next |
 
 ## Prerequisites
 
@@ -105,6 +106,31 @@ Reports and "From my mistakes" puzzles only use **your** moves. A game counts on
 your colour: either the game came from a linked Lichess / Chess.com account, or you chose
 *I played White / Black* in the game's review menu.
 
+### Online play
+
+Needs an account and the backend running.
+
+- **Quick pairing** — pick a time control (1+0 up to 30+20) on the Play tab, rated or casual.
+  The server pairs you with someone close in rating; the allowed gap widens the longer you wait.
+- **Challenge a friend** — makes a link (and QR code) to send; the game starts when they open it.
+  Or paste a link someone sent you into the Play tab. Friends you've added show who's online,
+  and you can challenge them directly — they get a pop-up.
+- **During a game** — clocks are kept by the server (your lag is compensated up to 0.4 s),
+  premoves (move while the opponent thinks), draw offers, resign, abort in the first move,
+  chat (mutable), report a player. If your connection drops, the app reconnects and rejoins;
+  an opponent who leaves for 60 s loses.
+- **After** — rating change (Glicko-2, one rating per speed: bullet/blitz/rapid/classical, shown
+  on Profile), rematch, and the game is in your library ready for review. It syncs to your
+  other devices too.
+- **Watch** — live games and friends' games can be watched from the Play tab.
+
+The protocol (JSON over a WebSocket at `/api/v1/ws`) is described in
+[docs/adr/0005-live-play-protocol.md](docs/adr/0005-live-play-protocol.md). Challenge links point
+at `https://evilchess.app` unless you build with `--dart-define=EVILCHESS_WEB_URL=...`.
+
+To try it alone: run the backend, then open the app twice (e.g. Windows + web, or two browser
+windows), sign in with two accounts, and pick the same time control in both.
+
 ### Database upgrades
 
 The local database is versioned (`schemaVersion` in `lib/core/db/app_database.dart`). When the
@@ -128,10 +154,10 @@ flutter analyze --fatal-infos --fatal-warnings
 flutter test
 ```
 
-## Run the backend (needed for accounts, sync and online puzzles)
+## Run the backend (needed for accounts, sync, online puzzles and online play)
 
-Everything in Phases 0–3 works without a server. Accounts, sync, rated puzzles, Puzzle Rush
-and the daily puzzle need it.
+Everything in Phases 0–3 works without a server. Accounts, sync, rated puzzles, Puzzle Rush,
+the daily puzzle and playing people online need it.
 
 ```
 docker compose -f infra/docker-compose.yml up -d --build
@@ -162,7 +188,9 @@ imported puzzles are skipped, so re-running with a newer export only adds the ne
 | `EVILCHESS_GOOGLE_CLIENT_IDS` | empty (off) | Google OAuth client IDs, comma-separated |
 | `EVILCHESS_APPLE_CLIENT_IDS` | empty (off) | Apple Services/Bundle IDs, comma-separated |
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | local Docker | PostgreSQL |
-| `REDIS_HOST`, `REDIS_PORT` | local Docker | Redis |
+| `REDIS_HOST`, `REDIS_PORT` | local Docker | Redis (matchmaking queue) |
+| `EVILCHESS_LIVE_FIRST_MOVE_MS` | 30000 | Time to play the first move before the game is aborted |
+| `EVILCHESS_LIVE_DISCONNECT_MS` | 60000 | How long a player may be gone before they lose |
 
 ### Point the app at a server
 
@@ -211,7 +239,8 @@ app/lib/
                 games (PGN + Lichess/Chess.com import, library), analysis (win%, accuracy,
                 classification, motifs, opening book, runner, batch), review (review screen),
                 reports (personal report + weekly focus), puzzles (trainer from own mistakes),
-                bots (personalities, move picker, game controller), play (bot picker),
+                bots (personalities, move picker, game controller), play (Play tab),
+                online (WebSocket client, live game screen, lobby, challenges, friends),
                 home, analyze, puzzles, play, profile, settings, shell, design_system
   l10n/         ARB files (en, fr, ar) + generated localizations
 ```

@@ -169,6 +169,36 @@ void main() {
     expect(r.pushed, 1);
     expect(server.requests, greaterThan(before));
   });
+
+  test('online games played elsewhere arrive in the library', () async {
+    server.put({
+      'kind': 'online',
+      'key': 'evilchess:g42',
+      'updatedAt': DateTime.utc(2026, 12).toIso8601String(),
+      'payload': jsonEncode({
+        'gameId': 'g42',
+        'moves': ['e2e4', 'e7e5', 'd1h5', 'b8c6', 'f1c4', 'g8f6', 'h5f7'],
+        'white': 'Ada',
+        'black': 'Bob',
+        'whiteRating': 1500,
+        'blackRating': 1600,
+        'result': '1-0',
+        'termination': 'checkmate',
+        'tc': '3+2',
+        'playedAt': DateTime.utc(2026, 11, 30).millisecondsSinceEpoch,
+        'userSide': 'black',
+      }),
+    });
+    await b.sync.sync('first');
+    final game = await b.repo.getGame('evilchess:g42');
+    expect(game!.plies.last.san, 'Qxf7#');
+    expect(await b.repo.userSide('evilchess:g42'), 'black');
+
+    // Deleted here: a later sync does not bring it back.
+    await b.repo.deleteGame('evilchess:g42');
+    await b.sync.sync('first');
+    expect(await b.repo.getGame('evilchess:g42'), isNull);
+  });
 }
 
 /// A second, independent SharedPreferences for device B.

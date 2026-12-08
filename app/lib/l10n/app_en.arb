@@ -615,5 +615,128 @@
   "downloadPack": "Download 100 puzzles",
   "playingOffline": "Offline: playing puzzles saved on this device.",
   "puzzlesUnavailable": "Couldn't load puzzles from the server.",
-  "nextPuzzle": "Next puzzle"
+  "nextPuzzle": "Next puzzle",
+  "playOnline": "Play online",
+  "playOnlineBody": "Pick a time control and we'll find you an opponent.",
+  "signInToPlayOnline": "Sign in to play people online.",
+  "rated": "Rated",
+  "casual": "Casual",
+  "seekingOpponent": "Looking for an opponent · {tc}",
+  "@seekingOpponent": {
+    "placeholders": {
+      "tc": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeFriend": "Challenge a friend",
+  "createChallenge": "Create link",
+  "challengeLinkHelp": "Send this link to your friend. The game starts when they open it.",
+  "copyLink": "Copy link",
+  "linkCopied": "Link copied",
+  "waitingForFriend": "Waiting for your friend…",
+  "openChallengeHint": "Paste a challenge link",
+  "open": "Open",
+  "timeControl": "Time control",
+  "friends": "Friends",
+  "noFriends": "No friends yet. Add players from their games.",
+  "challenge": "Challenge",
+  "addFriend": "Add friend",
+  "removeFriend": "Remove friend",
+  "friendAdded": "Added to your friends",
+  "isOnline": "Online",
+  "isPlaying": "Playing",
+  "watch": "Watch",
+  "watchLive": "Live games",
+  "noLiveGames": "Nobody is playing right now.",
+  "playBots": "Play the bots",
+  "incomingChallenge": "{name} challenges you · {tc}",
+  "@incomingChallenge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "tc": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeFrom": "{name} challenges you",
+  "@challengeFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptChallenge": "Accept",
+  "challengeGone": "This challenge is no longer open.",
+  "ownChallenge": "This is your own challenge link. Send it to a friend.",
+  "abort": "Abort",
+  "offerDraw": "Offer draw",
+  "drawOfferSent": "Draw offered",
+  "opponentOffersDraw": "Your opponent offers a draw",
+  "opponentWantsRematch": "Your opponent wants a rematch",
+  "rematchOffered": "Rematch offered",
+  "accept": "Accept",
+  "decline": "Decline",
+  "reconnecting": "Reconnecting…",
+  "opponentLeft": "{name} left the game. They lose in {seconds}s unless they come back.",
+  "@opponentLeft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "firstMoveCountdown": "Play your first move: {seconds}s",
+  "@firstMoveCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "whiteWins": "White wins",
+  "blackWins": "Black wins",
+  "endTimeout": "Time out",
+  "endAgreement": "Draw by agreement",
+  "endAbandoned": "Opponent left",
+  "gameAborted": "Game aborted",
+  "watching": "Watching",
+  "moveRejected": "That move didn't go through.",
+  "chat": "Chat",
+  "chatHint": "Say something nice",
+  "send": "Send",
+  "muteChat": "Mute chat",
+  "unmuteChat": "Show chat",
+  "chatIsMuted": "Chat is muted.",
+  "reportPlayer": "Report {name}",
+  "@reportPlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportCheat": "Cheating",
+  "reportAbuse": "Abusive chat",
+  "reportStalling": "Stalling",
+  "reportBoost": "Rating manipulation",
+  "reportOther": "Other",
+  "reportNoteHint": "What happened? (optional)",
+  "reportSend": "Send report",
+  "reportSent": "Thanks. We'll look into it.",
+  "ratingsTitle": "Ratings",
+  "gamesPlayed": "{count, plural, =1{1 game} other{{count} games}}",
+  "@gamesPlayed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1025,4 +1025,233 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nextPuzzle => 'Problème suivant';
+
+  @override
+  String get playOnline => 'Jouer en ligne';
+
+  @override
+  String get playOnlineBody =>
+      'Choisissez une cadence, on vous trouve un adversaire.';
+
+  @override
+  String get signInToPlayOnline =>
+      'Connectez-vous pour jouer contre d\'autres joueurs.';
+
+  @override
+  String get rated => 'Classée';
+
+  @override
+  String get casual => 'Amicale';
+
+  @override
+  String seekingOpponent(String tc) {
+    return 'Recherche d\'un adversaire · $tc';
+  }
+
+  @override
+  String get challengeFriend => 'Défier un ami';
+
+  @override
+  String get createChallenge => 'Créer le lien';
+
+  @override
+  String get challengeLinkHelp =>
+      'Envoyez ce lien à votre ami. La partie commence dès qu\'il l\'ouvre.';
+
+  @override
+  String get copyLink => 'Copier le lien';
+
+  @override
+  String get linkCopied => 'Lien copié';
+
+  @override
+  String get waitingForFriend => 'En attente de votre ami…';
+
+  @override
+  String get openChallengeHint => 'Collez un lien de défi';
+
+  @override
+  String get open => 'Ouvrir';
+
+  @override
+  String get timeControl => 'Cadence';
+
+  @override
+  String get friends => 'Amis';
+
+  @override
+  String get noFriends =>
+      'Pas encore d\'amis. Ajoutez des joueurs depuis leurs parties.';
+
+  @override
+  String get challenge => 'Défier';
+
+  @override
+  String get addFriend => 'Ajouter en ami';
+
+  @override
+  String get removeFriend => 'Retirer des amis';
+
+  @override
+  String get friendAdded => 'Ajouté à vos amis';
+
+  @override
+  String get isOnline => 'En ligne';
+
+  @override
+  String get isPlaying => 'En partie';
+
+  @override
+  String get watch => 'Regarder';
+
+  @override
+  String get watchLive => 'Parties en direct';
+
+  @override
+  String get noLiveGames => 'Personne ne joue en ce moment.';
+
+  @override
+  String get playBots => 'Jouer contre les bots';
+
+  @override
+  String incomingChallenge(String name, String tc) {
+    return '$name vous défie · $tc';
+  }
+
+  @override
+  String challengeFrom(String name) {
+    return '$name vous défie';
+  }
+
+  @override
+  String get acceptChallenge => 'Accepter';
+
+  @override
+  String get challengeGone => 'Ce défi n\'est plus disponible.';
+
+  @override
+  String get ownChallenge =>
+      'C\'est votre propre lien de défi. Envoyez-le à un ami.';
+
+  @override
+  String get abort => 'Annuler la partie';
+
+  @override
+  String get offerDraw => 'Proposer nulle';
+
+  @override
+  String get drawOfferSent => 'Nulle proposée';
+
+  @override
+  String get opponentOffersDraw => 'Votre adversaire propose nulle';
+
+  @override
+  String get opponentWantsRematch => 'Votre adversaire veut une revanche';
+
+  @override
+  String get rematchOffered => 'Revanche proposée';
+
+  @override
+  String get accept => 'Accepter';
+
+  @override
+  String get decline => 'Refuser';
+
+  @override
+  String get reconnecting => 'Reconnexion…';
+
+  @override
+  String opponentLeft(String name, int seconds) {
+    return '$name a quitté la partie. Défaite dans $seconds s sauf retour.';
+  }
+
+  @override
+  String firstMoveCountdown(int seconds) {
+    return 'Jouez votre premier coup : $seconds s';
+  }
+
+  @override
+  String get whiteWins => 'Les Blancs gagnent';
+
+  @override
+  String get blackWins => 'Les Noirs gagnent';
+
+  @override
+  String get endTimeout => 'Temps écoulé';
+
+  @override
+  String get endAgreement => 'Nulle par accord';
+
+  @override
+  String get endAbandoned => 'Abandon de connexion';
+
+  @override
+  String get gameAborted => 'Partie annulée';
+
+  @override
+  String get watching => 'Spectateur';
+
+  @override
+  String get moveRejected => 'Ce coup n\'a pas été accepté.';
+
+  @override
+  String get chat => 'Discussion';
+
+  @override
+  String get chatHint => 'Dites quelque chose de sympa';
+
+  @override
+  String get send => 'Envoyer';
+
+  @override
+  String get muteChat => 'Couper la discussion';
+
+  @override
+  String get unmuteChat => 'Afficher la discussion';
+
+  @override
+  String get chatIsMuted => 'La discussion est coupée.';
+
+  @override
+  String reportPlayer(String name) {
+    return 'Signaler $name';
+  }
+
+  @override
+  String get reportCheat => 'Triche';
+
+  @override
+  String get reportAbuse => 'Propos injurieux';
+
+  @override
+  String get reportStalling => 'Fait traîner';
+
+  @override
+  String get reportBoost => 'Manipulation du classement';
+
+  @override
+  String get reportOther => 'Autre';
+
+  @override
+  String get reportNoteHint => 'Que s\'est-il passé ? (facultatif)';
+
+  @override
+  String get reportSend => 'Envoyer le signalement';
+
+  @override
+  String get reportSent => 'Merci, nous allons vérifier.';
+
+  @override
+  String get ratingsTitle => 'Classements';
+
+  @override
+  String gamesPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parties',
+      one: '1 partie',
+    );
+    return '$_temp0';
+  }
 }

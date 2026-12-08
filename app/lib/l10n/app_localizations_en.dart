@@ -1020,4 +1020,231 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextPuzzle => 'Next puzzle';
+
+  @override
+  String get playOnline => 'Play online';
+
+  @override
+  String get playOnlineBody =>
+      'Pick a time control and we\'ll find you an opponent.';
+
+  @override
+  String get signInToPlayOnline => 'Sign in to play people online.';
+
+  @override
+  String get rated => 'Rated';
+
+  @override
+  String get casual => 'Casual';
+
+  @override
+  String seekingOpponent(String tc) {
+    return 'Looking for an opponent · $tc';
+  }
+
+  @override
+  String get challengeFriend => 'Challenge a friend';
+
+  @override
+  String get createChallenge => 'Create link';
+
+  @override
+  String get challengeLinkHelp =>
+      'Send this link to your friend. The game starts when they open it.';
+
+  @override
+  String get copyLink => 'Copy link';
+
+  @override
+  String get linkCopied => 'Link copied';
+
+  @override
+  String get waitingForFriend => 'Waiting for your friend…';
+
+  @override
+  String get openChallengeHint => 'Paste a challenge link';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get timeControl => 'Time control';
+
+  @override
+  String get friends => 'Friends';
+
+  @override
+  String get noFriends => 'No friends yet. Add players from their games.';
+
+  @override
+  String get challenge => 'Challenge';
+
+  @override
+  String get addFriend => 'Add friend';
+
+  @override
+  String get removeFriend => 'Remove friend';
+
+  @override
+  String get friendAdded => 'Added to your friends';
+
+  @override
+  String get isOnline => 'Online';
+
+  @override
+  String get isPlaying => 'Playing';
+
+  @override
+  String get watch => 'Watch';
+
+  @override
+  String get watchLive => 'Live games';
+
+  @override
+  String get noLiveGames => 'Nobody is playing right now.';
+
+  @override
+  String get playBots => 'Play the bots';
+
+  @override
+  String incomingChallenge(String name, String tc) {
+    return '$name challenges you · $tc';
+  }
+
+  @override
+  String challengeFrom(String name) {
+    return '$name challenges you';
+  }
+
+  @override
+  String get acceptChallenge => 'Accept';
+
+  @override
+  String get challengeGone => 'This challenge is no longer open.';
+
+  @override
+  String get ownChallenge =>
+      'This is your own challenge link. Send it to a friend.';
+
+  @override
+  String get abort => 'Abort';
+
+  @override
+  String get offerDraw => 'Offer draw';
+
+  @override
+  String get drawOfferSent => 'Draw offered';
+
+  @override
+  String get opponentOffersDraw => 'Your opponent offers a draw';
+
+  @override
+  String get opponentWantsRematch => 'Your opponent wants a rematch';
+
+  @override
+  String get rematchOffered => 'Rematch offered';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get reconnecting => 'Reconnecting…';
+
+  @override
+  String opponentLeft(String name, int seconds) {
+    return '$name left the game. They lose in ${seconds}s unless they come back.';
+  }
+
+  @override
+  String firstMoveCountdown(int seconds) {
+    return 'Play your first move: ${seconds}s';
+  }
+
+  @override
+  String get whiteWins => 'White wins';
+
+  @override
+  String get blackWins => 'Black wins';
+
+  @override
+  String get endTimeout => 'Time out';
+
+  @override
+  String get endAgreement => 'Draw by agreement';
+
+  @override
+  String get endAbandoned => 'Opponent left';
+
+  @override
+  String get gameAborted => 'Game aborted';
+
+  @override
+  String get watching => 'Watching';
+
+  @override
+  String get moveRejected => 'That move didn\'t go through.';
+
+  @override
+  String get chat => 'Chat';
+
+  @override
+  String get chatHint => 'Say something nice';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get muteChat => 'Mute chat';
+
+  @override
+  String get unmuteChat => 'Show chat';
+
+  @override
+  String get chatIsMuted => 'Chat is muted.';
+
+  @override
+  String reportPlayer(String name) {
+    return 'Report $name';
+  }
+
+  @override
+  String get reportCheat => 'Cheating';
+
+  @override
+  String get reportAbuse => 'Abusive chat';
+
+  @override
+  String get reportStalling => 'Stalling';
+
+  @override
+  String get reportBoost => 'Rating manipulation';
+
+  @override
+  String get reportOther => 'Other';
+
+  @override
+  String get reportNoteHint => 'What happened? (optional)';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportSent => 'Thanks. We\'ll look into it.';
+
+  @override
+  String get ratingsTitle => 'Ratings';
+
+  @override
+  String gamesPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games',
+      one: '1 game',
+    );
+    return '$_temp0';
+  }
 }

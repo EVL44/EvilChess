@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -311,7 +311,7 @@ class _GameOverCard extends StatelessWidget {
                       ),
                       if (state.end != null)
                         Text(
-                          '${state.result!.replaceAll('1/2', 'Â½')} Â· ${l10n.gameEnd(state.end!)}',
+                          '${state.result!.replaceAll('1/2', '½')} · ${l10n.gameEnd(state.end!)}',
                           style: text.bodyMedium,
                         ),
                     ],

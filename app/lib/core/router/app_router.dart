@@ -7,6 +7,8 @@ import '../../features/analyze/analyze_screen.dart';
 import '../../features/bots/bot_game_screen.dart';
 import '../../features/design_system/design_system_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/online/challenge_screen.dart';
+import '../../features/online/live_game_screen.dart';
 import '../../features/play/play_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/puzzles/online_puzzle_screen.dart';
@@ -39,6 +41,8 @@ abstract final class Routes {
   static String rush(String mode) => '/puzzles/rush/$mode';
   static String puzzleSet(String filter) =>
       '/puzzles/train/${Uri.encodeComponent(filter)}';
+  static String liveGame(String id) => '/play/live/$id';
+  static String challenge(String id) => '/challenge/$id';
   static String review(String gameId) =>
       '/analyze/game/${Uri.encodeComponent(gameId)}';
 }
@@ -51,7 +55,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: Routes.home,
     routes: [
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(shell: shell),
+        builder: (context, state, shell) =>
+            LiveEventsListener(child: AppShell(shell: shell)),
         branches: [
           _branch(Routes.home, const HomeScreen()),
           StatefulShellBranch(
@@ -121,6 +126,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => const PlayScreen(),
                 routes: [
                   GoRoute(
+                    path: 'live/:id',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) =>
+                        LiveGameScreen(gameId: state.pathParameters['id']!),
+                  ),
+                  GoRoute(
                     path: 'bot/:id',
                     parentNavigatorKey: _rootKey,
                     builder: (context, state) => BotGameScreen(
@@ -140,6 +151,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           _branch(Routes.profile, const ProfileScreen()),
         ],
+      ),
+      GoRoute(
+        path: '/challenge/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) =>
+            ChallengeScreen(challengeId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: Routes.settings,

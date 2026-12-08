@@ -99,6 +99,28 @@ class ApiClient {
 
   Future<bool> get hasSession async => (await _current()) != null;
 
+  /// The access token, refreshed first when it expires within a minute
+  /// (for connections that can't retry on a 401, like the live socket).
+  Future<String?> freshAccessToken() async {
+    var tokens = await _current();
+    if (tokens == null) return null;
+    if (_expiresSoon(tokens.accessToken)) tokens = await _refresh(tokens);
+    return tokens?.accessToken;
+  }
+
+  static bool _expiresSoon(String jwt) {
+    try {
+      final payload = jwt.split('.')[1];
+      final claims = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(payload))),
+      ) as Map<String, dynamic>;
+      final exp = (claims['exp'] as num).toInt();
+      return DateTime.now().millisecondsSinceEpoch ~/ 1000 > exp - 60;
+    } catch (_) {
+      return true;
+    }
+  }
+
   Future<void> setTokens(Tokens tokens) async {
     _tokens = tokens;
     _loaded = true;

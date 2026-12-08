@@ -9,8 +9,10 @@ import '../../core/db/app_database.dart';
 import '../../core/db/database_provider.dart';
 import '../../core/settings/app_settings.dart';
 import '../account/account.dart';
+import '../games/data/game_repository.dart';
 import '../games/domain/game_record.dart';
 import '../games/domain/pgn_import.dart';
+import '../online/live_game.dart';
 
 typedef SyncResult = ({int pushed, int pulled});
 
@@ -273,6 +275,40 @@ class SyncService {
               ),
               mode: InsertMode.insertOrIgnore,
             );
+        return true;
+
+      case 'online':
+        // A finished online game, from the server (see live_game.dart).
+        if (deleted || payload == null) return false;
+        final data = jsonDecode(payload) as Map<String, dynamic>;
+        final record = onlineGameRecord(
+          gameId: data['gameId'] as String,
+          moves: (data['moves'] as List).cast<String>(),
+          white: data['white'] as String,
+          black: data['black'] as String,
+          whiteRating: (data['whiteRating'] as num).toInt(),
+          blackRating: (data['blackRating'] as num).toInt(),
+          result: data['result'] as String? ?? '*',
+          termination: data['termination'] as String?,
+          tc: data['tc'] as String?,
+          playedAt: data['playedAt'] == null
+              ? null
+              : DateTime.fromMillisecondsSinceEpoch(
+                  (data['playedAt'] as num).toInt(),
+                  isUtc: true,
+                ),
+        );
+        if (record == null) return false;
+        final have = await (_db.select(
+          _db.games,
+        )..where((t) => t.id.equals(record.id))).getSingleOrNull();
+        final gone = await (_db.select(
+          _db.deletedGames,
+        )..where((t) => t.id.equals(record.id))).getSingleOrNull();
+        if (have != null || gone != null) return false;
+        final repo = GameRepository(_db);
+        await repo.addGames([record]);
+        await repo.setUserSide(record.id, data['userSide'] as String?);
         return true;
 
       case 'puzzleAttempt':

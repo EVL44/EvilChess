@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/labels.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.dart';
@@ -9,6 +10,7 @@ import '../../core/widgets/chunky_button.dart';
 import '../../l10n/app_localizations.dart';
 import '../account/account.dart';
 import '../account/error_text.dart';
+import '../online/social.dart';
 import '../sync/sync_controller.dart';
 
 /// The Profile tab: sign in / create an account, or your profile and sync.
@@ -361,6 +363,8 @@ class _SignedIn extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: EcSpace.md),
+        const _GameRatings(),
+        const SizedBox(height: EcSpace.md),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(EcSpace.lg),
@@ -403,6 +407,65 @@ class _SignedIn extends ConsumerWidget {
           label: Text(l10n.signOut),
         ),
       ],
+    );
+  }
+}
+
+/// My rating in each speed I have played online.
+class _GameRatings extends ConsumerWidget {
+  const _GameRatings();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final palette = context.palette;
+    final ratings = ref.watch(myRatingsProvider).value ?? const {};
+    return Card(
+      key: const Key('game-ratings'),
+      child: Padding(
+        padding: const EdgeInsets.all(EcSpace.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.bolt_rounded, color: palette.brand),
+                const SizedBox(width: EcSpace.sm),
+                Text(l10n.ratingsTitle, style: text.titleMedium),
+              ],
+            ),
+            const SizedBox(height: EcSpace.sm),
+            for (final perf in const ['bullet', 'blitz', 'rapid', 'classical'])
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(l10n.perf(perf))),
+                    if (ratings[perf] != null)
+                      Text(
+                        l10n.gamesPlayed(ratings[perf]!.games),
+                        style: text.bodySmall?.copyWith(
+                          color: palette.inkMuted,
+                        ),
+                      ),
+                    const SizedBox(width: EcSpace.md),
+                    SizedBox(
+                      width: 64,
+                      child: Text(
+                        ratings[perf]?.label ?? '1500?',
+                        key: Key('rating-$perf'),
+                        textAlign: TextAlign.end,
+                        textDirection: TextDirection.ltr,
+                        style: text.titleMedium,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

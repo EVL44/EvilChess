@@ -1784,6 +1784,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next puzzle'**
   String get nextPuzzle;
+
+  /// No description provided for @playOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Play online'**
+  String get playOnline;
+
+  /// No description provided for @playOnlineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time control and we\'ll find you an opponent.'**
+  String get playOnlineBody;
+
+  /// No description provided for @signInToPlayOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to play people online.'**
+  String get signInToPlayOnline;
+
+  /// No description provided for @rated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated'**
+  String get rated;
+
+  /// No description provided for @casual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual'**
+  String get casual;
+
+  /// No description provided for @seekingOpponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for an opponent · {tc}'**
+  String seekingOpponent(String tc);
+
+  /// No description provided for @challengeFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge a friend'**
+  String get challengeFriend;
+
+  /// No description provided for @createChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Create link'**
+  String get createChallenge;
+
+  /// No description provided for @challengeLinkHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this link to your friend. The game starts when they open it.'**
+  String get challengeLinkHelp;
+
+  /// No description provided for @copyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get copyLink;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get linkCopied;
+
+  /// No description provided for @waitingForFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your friend…'**
+  String get waitingForFriend;
+
+  /// No description provided for @openChallengeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a challenge link'**
+  String get openChallengeHint;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @timeControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Time control'**
+  String get timeControl;
+
+  /// No description provided for @friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friends;
+
+  /// No description provided for @noFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet. Add players from their games.'**
+  String get noFriends;
+
+  /// No description provided for @challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge'**
+  String get challenge;
+
+  /// No description provided for @addFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friend'**
+  String get addFriend;
+
+  /// No description provided for @removeFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get removeFriend;
+
+  /// No description provided for @friendAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your friends'**
+  String get friendAdded;
+
+  /// No description provided for @isOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get isOnline;
+
+  /// No description provided for @isPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing'**
+  String get isPlaying;
+
+  /// No description provided for @watch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get watch;
+
+  /// No description provided for @watchLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live games'**
+  String get watchLive;
+
+  /// No description provided for @noLiveGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is playing right now.'**
+  String get noLiveGames;
+
+  /// No description provided for @playBots.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the bots'**
+  String get playBots;
+
+  /// No description provided for @incomingChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenges you · {tc}'**
+  String incomingChallenge(String name, String tc);
+
+  /// No description provided for @challengeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenges you'**
+  String challengeFrom(String name);
+
+  /// No description provided for @acceptChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptChallenge;
+
+  /// No description provided for @challengeGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This challenge is no longer open.'**
+  String get challengeGone;
+
+  /// No description provided for @ownChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own challenge link. Send it to a friend.'**
+  String get ownChallenge;
+
+  /// No description provided for @abort.
+  ///
+  /// In en, this message translates to:
+  /// **'Abort'**
+  String get abort;
+
+  /// No description provided for @offerDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer draw'**
+  String get offerDraw;
+
+  /// No description provided for @drawOfferSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw offered'**
+  String get drawOfferSent;
+
+  /// No description provided for @opponentOffersDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Your opponent offers a draw'**
+  String get opponentOffersDraw;
+
+  /// No description provided for @opponentWantsRematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Your opponent wants a rematch'**
+  String get opponentWantsRematch;
+
+  /// No description provided for @rematchOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'Rematch offered'**
+  String get rematchOffered;
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @reconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get reconnecting;
+
+  /// No description provided for @opponentLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left the game. They lose in {seconds}s unless they come back.'**
+  String opponentLeft(String name, int seconds);
+
+  /// No description provided for @firstMoveCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Play your first move: {seconds}s'**
+  String firstMoveCountdown(int seconds);
+
+  /// No description provided for @whiteWins.
+  ///
+  /// In en, this message translates to:
+  /// **'White wins'**
+  String get whiteWins;
+
+  /// No description provided for @blackWins.
+  ///
+  /// In en, this message translates to:
+  /// **'Black wins'**
+  String get blackWins;
+
+  /// No description provided for @endTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Time out'**
+  String get endTimeout;
+
+  /// No description provided for @endAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw by agreement'**
+  String get endAgreement;
+
+  /// No description provided for @endAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Opponent left'**
+  String get endAbandoned;
+
+  /// No description provided for @gameAborted.
+  ///
+  /// In en, this message translates to:
+  /// **'Game aborted'**
+  String get gameAborted;
+
+  /// No description provided for @watching.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching'**
+  String get watching;
+
+  /// No description provided for @moveRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That move didn\'t go through.'**
+  String get moveRejected;
+
+  /// No description provided for @chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chat;
+
+  /// No description provided for @chatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Say something nice'**
+  String get chatHint;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @muteChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute chat'**
+  String get muteChat;
+
+  /// No description provided for @unmuteChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Show chat'**
+  String get unmuteChat;
+
+  /// No description provided for @chatIsMuted.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat is muted.'**
+  String get chatIsMuted;
+
+  /// No description provided for @reportPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name}'**
+  String reportPlayer(String name);
+
+  /// No description provided for @reportCheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheating'**
+  String get reportCheat;
+
+  /// No description provided for @reportAbuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Abusive chat'**
+  String get reportAbuse;
+
+  /// No description provided for @reportStalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Stalling'**
+  String get reportStalling;
+
+  /// No description provided for @reportBoost.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating manipulation'**
+  String get reportBoost;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get reportOther;
+
+  /// No description provided for @reportNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened? (optional)'**
+  String get reportNoteHint;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSend;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. We\'ll look into it.'**
+  String get reportSent;
+
+  /// No description provided for @ratingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get ratingsTitle;
+
+  /// No description provided for @gamesPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 game} other{{count} games}}'**
+  String gamesPlayed(int count);
 }
 
 class _AppLocalizationsDelegate

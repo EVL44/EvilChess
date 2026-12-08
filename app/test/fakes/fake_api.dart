@@ -32,6 +32,19 @@ class FakeApi {
   final rush = <String, int>{'3min': 0, '5min': 0, 'survival': 0};
   int _token = 0;
 
+  /// Online play: my ratings, friends, challenges and reports.
+  final ratings = <String, Map<String, Object>>{
+    'blitz': {'rating': 1612, 'provisional': false, 'games': 14},
+  };
+  final friends = <Map<String, Object?>>[];
+  final challenges = <String, Map<String, Object?>>{};
+  final reports = <Map<String, dynamic>>[];
+  final liveGames = <Map<String, Object?>>[];
+
+  /// Called when someone accepts a challenge (the game id is set).
+  void Function(Map<String, Object?> challenge)? onAccept;
+  int _challenge = 0;
+
   http.Response _json(Object body, [int status = 200]) =>
       http.Response(jsonEncode(body), status);
 
@@ -89,6 +102,13 @@ class FakeApi {
         return _json(matePuzzle);
       case ('GET', '/api/v1/puzzles/batch'):
         return _json([matePuzzle, forkPuzzle]);
+      case ('GET', '/api/v1/live/games'):
+        return _json(liveGames);
+    }
+    final challenge = RegExp(r'^/api/v1/challenges/(\w+)$').firstMatch(path);
+    if (req.method == 'GET' && challenge != null) {
+      final c = challenges[challenge[1]];
+      return c == null ? _err(404, 'not_found') : _json(c);
     }
     if (!authed || signedInEmail == null) return _err(401, 'unauthorized');
     switch ((req.method, path)) {
@@ -98,6 +118,27 @@ class FakeApi {
         return _json(sync.handle(body));
       case ('GET', '/api/v1/puzzles/next'):
         return _json(forkPuzzle);
+      case ('GET', '/api/v1/me/ratings'):
+        return _json(ratings);
+      case ('GET', '/api/v1/friends'):
+        return _json(friends);
+      case ('POST', '/api/v1/reports'):
+        reports.add(body);
+        return http.Response('', 204);
+      case ('POST', '/api/v1/challenges'):
+        final id = 'ch${++_challenge}';
+        final u = users[signedInEmail]!;
+        return _json(
+          challenges[id] = {
+            'id': id,
+            'challenger': {'id': 'user-$signedInEmail', 'name': u.name},
+            'toUserId': body['toUserId'],
+            'tc': body['tc'],
+            'color': body['color'],
+            'rated': body['rated'],
+            'status': 'open',
+          },
+        );
       case ('GET', '/api/v1/rush'):
         return _json(rush);
       case ('POST', '/api/v1/rush'):
@@ -106,6 +147,35 @@ class FakeApi {
         final newBest = score > rush[mode]!;
         if (newBest) rush[mode] = score;
         return _json({'mode': mode, 'best': rush[mode], 'newBest': newBest});
+    }
+    final accept = RegExp(r'^/api/v1/challenges/(\w+)/accept$')
+        .firstMatch(path);
+    if (accept != null) {
+      final c = challenges[accept[1]];
+      if (c == null || c['status'] != 'open') {
+        return _err(409, 'challenge_taken');
+      }
+      c['status'] = 'accepted';
+      c['gameId'] = 'game-${accept[1]}';
+      onAccept?.call(c);
+      return _json({'gameId': c['gameId']});
+    }
+    if (req.method == 'DELETE' && challenge != null) {
+      challenges[challenge[1]]?['status'] = 'canceled';
+      return http.Response('', 204);
+    }
+    final friend = RegExp(r'^/api/v1/friends/([\w@.-]+)$').firstMatch(path);
+    if (friend != null) {
+      if (req.method == 'POST') {
+        friends.add({
+          'id': friend[1],
+          'displayName': friend[1],
+          'online': true,
+        });
+      } else {
+        friends.removeWhere((f) => f['id'] == friend[1]);
+      }
+      return http.Response('', 204);
     }
     final attempt = RegExp(r'^/api/v1/puzzles/(\w+)/attempt$').firstMatch(path);
     if (attempt != null) {
