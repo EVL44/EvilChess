@@ -1,6 +1,6 @@
 # ADR 0005 — Live play: JSON over plain WebSockets, games in memory
 
-- Status: proposed (2026-12-08) — needs product-owner confirmation
+- Status: accepted (2026-12-08)
 
 ## Context
 The brief suggests "STOMP/WebSocket" for live games, presence and matchmaking.
