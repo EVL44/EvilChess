@@ -26,7 +26,7 @@ public class SyncService {
 
     /** Kinds the app syncs; anything else is refused. */
     public static final List<String> KINDS =
-            List.of("game", "analysis", "settings", "puzzleAttempt", "import");
+            List.of("game", "analysis", "settings", "puzzleAttempt", "import", "online");
 
     static final int MAX_PUSH = 200;
     static final int PAGE = 500;

@@ -42,8 +42,13 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/api/v1/auth/**", "/api/v1/meta").permitAll()
+                        // The WebSocket checks its own token during the handshake.
+                        .requestMatchers("/api/v1/ws").permitAll()
                         .requestMatchers(HttpMethod.GET,
-                                "/api/v1/puzzles/daily", "/api/v1/puzzles/batch").permitAll()
+                                "/api/v1/puzzles/daily", "/api/v1/puzzles/batch",
+                                // Watching, challenge links and public profiles.
+                                "/api/v1/live/games", "/api/v1/live/games/*",
+                                "/api/v1/challenges/*", "/api/v1/users/*").permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info",
                                 "/api/docs/**", "/swagger-ui/**").permitAll()
                         .anyRequest().authenticated())

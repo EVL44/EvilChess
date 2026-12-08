@@ -16,6 +16,10 @@ java {
 
 repositories {
 	mavenCentral()
+	// chesslib (server-side move validation) is only published on JitPack.
+	maven("https://jitpack.io") {
+		content { includeGroup("com.github.bhlangonijr") }
+	}
 }
 
 dependencies {
@@ -31,6 +35,8 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
 	implementation("com.bucket4j:bucket4j_jdk17-core:8.21.0")
 	implementation("com.github.luben:zstd-jni:1.5.7-27")
+	implementation("org.springframework.boot:spring-boot-starter-websocket")
+	implementation("com.github.bhlangonijr:chesslib:1.3.7")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
