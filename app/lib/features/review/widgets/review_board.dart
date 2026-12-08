@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/board_themes.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/force_ltr.dart';
+import 'board_arrows.dart';
 
 /// The board used on the review screen. Shows a position with the last move,
 /// optional arrows and a classification glyph on the moved piece. When
@@ -15,7 +16,7 @@ class ReviewBoard extends StatefulWidget {
     required this.fen,
     required this.orientation,
     this.lastMoveUci,
-    this.shapes = const {},
+    this.arrows = const [],
     this.annotations = const {},
     this.interactive = false,
     this.onMove,
@@ -27,7 +28,9 @@ class ReviewBoard extends StatefulWidget {
   final String fen;
   final Side orientation;
   final String? lastMoveUci;
-  final Set<Shape> shapes;
+
+  /// Arrows drawn over the board (knight jumps bend into an L).
+  final List<BoardArrow> arrows;
   final Map<Square, Annotation> annotations;
   final bool interactive;
   final void Function(NormalMove move)? onMove;
@@ -89,21 +92,31 @@ class _ReviewBoardState extends State<ReviewBoard> {
         child: AspectRatio(
           aspectRatio: 1,
           child: LayoutBuilder(
-            builder: (context, c) => Chessboard(
-              size: c.maxWidth,
-              controller: _controller,
-              orientation: widget.orientation,
-              shapes: widget.shapes,
-              annotations: widget.annotations,
-              settings: ChessboardSettings(
-                colorScheme: widget.theme.colorScheme,
-                borderRadius: BorderRadius.circular(EcRadii.md),
-                enablePremoves: false,
-                animationDuration: const Duration(milliseconds: 180),
-              ),
-              onMove: (move, {viaDragAndDrop}) {
-                if (move is NormalMove) widget.onMove?.call(move);
-              },
+            builder: (context, c) => Stack(
+              children: [
+                Chessboard(
+                  size: c.maxWidth,
+                  controller: _controller,
+                  orientation: widget.orientation,
+                  annotations: widget.annotations,
+                  settings: ChessboardSettings(
+                    colorScheme: widget.theme.colorScheme,
+                    borderRadius: BorderRadius.circular(EcRadii.md),
+                    enablePremoves: false,
+                    animationDuration: const Duration(milliseconds: 180),
+                  ),
+                  onMove: (move, {viaDragAndDrop}) {
+                    if (move is NormalMove) widget.onMove?.call(move);
+                  },
+                ),
+                if (widget.arrows.isNotEmpty)
+                  Positioned.fill(
+                    child: ArrowOverlay(
+                      arrows: widget.arrows,
+                      orientation: widget.orientation,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
