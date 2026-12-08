@@ -46,7 +46,7 @@ void main() {
     containerOf(tester).read(appRouterProvider).go(Routes.play);
     await settleRealAsync(tester, rounds: 3);
 
-    expect(find.text('Choose your opponent'), findsOneWidget);
+    expect(find.text('Play the bots'), findsOneWidget);
     for (final bot in kBots) {
       expect(find.text(bot.name), findsOneWidget);
     }

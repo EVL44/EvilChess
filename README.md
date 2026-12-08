@@ -21,7 +21,9 @@ Why the split licence: see [docs/adr/0001-licensing.md](docs/adr/0001-licensing.
 | 1 | Offline analysis MVP (PGN + Lichess/Chess.com import, Stockfish, review screen) | ✅ done |
 | 2 | Reports + puzzles from my mistakes | ✅ done |
 | 3 | Bots: 8 personalities, hints, takebacks, rematch, post-game review | ✅ done |
-| 4 | Backend + accounts, server-side imports, rated puzzles | next |
+| 4 | Accounts, sync, server-side imports, rated puzzles, Puzzle Rush, daily puzzle | ✅ done (Google/Apple need keys) |
+| 5 | Online play: pairing, clocks, premoves, challenges, friends, chat, spectating, ratings | ✅ done |
+| 6 | Pro | next |
 
 ## Prerequisites
 
@@ -87,11 +89,47 @@ move for the weakest, opening-book moves for variety, and a style bonus. Why not
 Finished bot games are saved to your library with your colour set, so they count in your
 report and their mistakes become puzzles.
 
+### Accounts and sync
+
+- Email + password today; the server already verifies Google and Apple ID tokens once their
+  client IDs are configured, and the app's buttons are in place for when the platform SDKs
+  are set up.
+- Access tokens last 15 minutes; refresh tokens 60 days, rotated on every use (reusing an old
+  one ends every session — theft protection). Tokens are kept in the platform keychain.
+- Sync is last-write-wins per item (games with their analysis, deletions, mistake-puzzle
+  progress, settings). The first sync after signing in uploads everything the guest had.
+- Signed in, Lichess / Chess.com imports run on the server and reach every device by sync.
+
 ### How reports know which player you are
 
 Reports and "From my mistakes" puzzles only use **your** moves. A game counts once the app knows
 your colour: either the game came from a linked Lichess / Chess.com account, or you chose
 *I played White / Black* in the game's review menu.
+
+### Online play
+
+Needs an account and the backend running.
+
+- **Quick pairing** — pick a time control (1+0 up to 30+20) on the Play tab, rated or casual.
+  The server pairs you with someone close in rating; the allowed gap widens the longer you wait.
+- **Challenge a friend** — makes a link (and QR code) to send; the game starts when they open it.
+  Or paste a link someone sent you into the Play tab. Friends you've added show who's online,
+  and you can challenge them directly — they get a pop-up.
+- **During a game** — clocks are kept by the server (your lag is compensated up to 0.4 s),
+  premoves (move while the opponent thinks), draw offers, resign, abort in the first move,
+  chat (mutable), report a player. If your connection drops, the app reconnects and rejoins;
+  an opponent who leaves for 60 s loses.
+- **After** — rating change (Glicko-2, one rating per speed: bullet/blitz/rapid/classical, shown
+  on Profile), rematch, and the game is in your library ready for review. It syncs to your
+  other devices too.
+- **Watch** — live games and friends' games can be watched from the Play tab.
+
+The protocol (JSON over a WebSocket at `/api/v1/ws`) is described in
+[docs/adr/0005-live-play-protocol.md](docs/adr/0005-live-play-protocol.md). Challenge links point
+at `https://evilchess.app` unless you build with `--dart-define=EVILCHESS_WEB_URL=...`.
+
+To try it alone: run the backend, then open the app twice (e.g. Windows + web, or two browser
+windows), sign in with two accounts, and pick the same time control in both.
 
 ### Database upgrades
 
@@ -116,7 +154,50 @@ flutter analyze --fatal-infos --fatal-warnings
 flutter test
 ```
 
-## Run the backend
+## Run the backend (needed for accounts, sync, online puzzles and online play)
+
+Everything in Phases 0–3 works without a server. Accounts, sync, rated puzzles, Puzzle Rush,
+the daily puzzle and playing people online need it.
+
+```
+docker compose -f infra/docker-compose.yml up -d --build
+```
+
+> **Windows + an installed PostgreSQL:** if PostgreSQL is already running on port 5432, start
+> the Docker one on another port (`$env:EVILCHESS_DB_PORT = "5433"` before `docker compose`),
+> and when running the server with Gradle set `DB_URL=jdbc:postgresql://localhost:5433/evilchess`.
+
+### Load the Lichess puzzle database (once, ~270 MB)
+
+Download `lichess_db_puzzle.csv.zst` from https://database.lichess.org/#puzzles (CC0) into a
+`data/` folder at the repository root (it is git-ignored), then start the server once with:
+
+```
+$env:EVILCHESS_PUZZLES_IMPORT = "/data/lichess_db_puzzle.csv.zst"   # Docker
+docker compose -f infra/docker-compose.yml up -d server
+```
+
+(with Gradle: `--evilchess.puzzles.import=../data/lichess_db_puzzle.csv.zst`). Already
+imported puzzles are skipped, so re-running with a newer export only adds the new ones.
+
+### Server settings
+
+| Variable | Default | What |
+|---|---|---|
+| `EVILCHESS_JWT_SECRET` | a dev-only value | Signing key for access tokens. **Set a long random value anywhere real.** |
+| `EVILCHESS_GOOGLE_CLIENT_IDS` | empty (off) | Google OAuth client IDs, comma-separated |
+| `EVILCHESS_APPLE_CLIENT_IDS` | empty (off) | Apple Services/Bundle IDs, comma-separated |
+| `DB_URL`, `DB_USER`, `DB_PASSWORD` | local Docker | PostgreSQL |
+| `REDIS_HOST`, `REDIS_PORT` | local Docker | Redis (matchmaking queue) |
+| `EVILCHESS_LIVE_FIRST_MOVE_MS` | 30000 | Time to play the first move before the game is aborted |
+| `EVILCHESS_LIVE_DISCONNECT_MS` | 60000 | How long a player may be gone before they lose |
+
+### Point the app at a server
+
+The app uses `http://localhost:8080` (the Android emulator: `http://10.0.2.2:8080`). For
+anything else build with `--dart-define=API_URL=https://your-server`.
+
+## Run the backend (details)
 
 ```
 docker compose -f infra/docker-compose.yml up -d --build   # db + redis + server on :8080
@@ -158,7 +239,8 @@ app/lib/
                 games (PGN + Lichess/Chess.com import, library), analysis (win%, accuracy,
                 classification, motifs, opening book, runner, batch), review (review screen),
                 reports (personal report + weekly focus), puzzles (trainer from own mistakes),
-                bots (personalities, move picker, game controller), play (bot picker),
+                bots (personalities, move picker, game controller), play (Play tab),
+                online (WebSocket client, live game screen, lobby, challenges, friends),
                 home, analyze, puzzles, play, profile, settings, shell, design_system
   l10n/         ARB files (en, fr, ar) + generated localizations
 ```

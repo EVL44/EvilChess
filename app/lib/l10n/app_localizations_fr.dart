@@ -817,4 +817,441 @@ class AppLocalizationsFr extends AppLocalizations {
   String botError(String message) {
     return 'Le bot n\'a pas pu jouer : $message';
   }
+
+  @override
+  String get signInTitle => 'Connexion';
+
+  @override
+  String get signInSubtitle =>
+      'Synchronisez vos parties, rapports et classement de problèmes sur tous vos appareils.';
+
+  @override
+  String get guestNote =>
+      'Vous jouez en invité. Tout reste sur cet appareil jusqu\'à votre connexion.';
+
+  @override
+  String get emailLabel => 'E-mail';
+
+  @override
+  String get passwordLabel => 'Mot de passe';
+
+  @override
+  String get passwordHint => 'Au moins 8 caractères';
+
+  @override
+  String get displayNameLabel => 'Nom d\'affichage (facultatif)';
+
+  @override
+  String get signInButton => 'Se connecter';
+
+  @override
+  String get createAccountButton => 'Créer un compte';
+
+  @override
+  String get switchToRegister => 'Nouveau ? Créez un compte';
+
+  @override
+  String get switchToSignIn => 'Déjà un compte ? Connectez-vous';
+
+  @override
+  String get continueWithGoogle => 'Continuer avec Google';
+
+  @override
+  String get continueWithApple => 'Continuer avec Apple';
+
+  @override
+  String get socialSoon =>
+      'La connexion Google et Apple sera activée une fois l\'application enregistrée chez eux.';
+
+  @override
+  String get signOut => 'Se déconnecter';
+
+  @override
+  String get puzzleRatingLabel => 'Classement problèmes';
+
+  @override
+  String puzzlesPlayedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count problèmes classés',
+      one: '1 problème classé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncTitle => 'Synchronisation';
+
+  @override
+  String get syncing => 'Synchronisation…';
+
+  @override
+  String syncDone(int sent, int received) {
+    return 'Synchronisé : $sent envoyés, $received reçus';
+  }
+
+  @override
+  String syncFailed(String message) {
+    return 'Échec de la synchronisation : $message';
+  }
+
+  @override
+  String get serverOffline =>
+      'Serveur injoignable. Vos données sont en sécurité sur cet appareil.';
+
+  @override
+  String get errEmailTaken => 'Un compte existe déjà avec cet e-mail.';
+
+  @override
+  String get errInvalidCredentials => 'E-mail ou mot de passe incorrect.';
+
+  @override
+  String get errRateLimited => 'Trop de tentatives. Attendez une minute.';
+
+  @override
+  String errGeneric(String message) {
+    return 'Une erreur s\'est produite : $message';
+  }
+
+  @override
+  String get editName => 'Changer de nom';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String importingOnServer(int count) {
+    return 'Import sur le serveur… $count parties';
+  }
+
+  @override
+  String get dailyPuzzle => 'Problème du jour';
+
+  @override
+  String get dailyPuzzleBody => 'Le même problème pour tous, chaque jour.';
+
+  @override
+  String get ratedPuzzles => 'Problèmes classés';
+
+  @override
+  String get ratedPuzzlesBody =>
+      'Des millions de problèmes de la base Lichess, adaptés à votre niveau.';
+
+  @override
+  String get signInForRated =>
+      'Connectez-vous pour jouer des problèmes classés.';
+
+  @override
+  String get puzzleRush => 'Puzzle Rush';
+
+  @override
+  String get puzzleRushBody =>
+      'Résolvez-en un maximum. Trois erreurs et c\'est fini.';
+
+  @override
+  String get rush3min => '3 min';
+
+  @override
+  String get rush5min => '5 min';
+
+  @override
+  String get rushSurvival => 'Survie';
+
+  @override
+  String rushScore(int score) {
+    return 'Score $score';
+  }
+
+  @override
+  String rushBest(int best) {
+    return 'Record $best';
+  }
+
+  @override
+  String get rushNewBest => 'Nouveau record !';
+
+  @override
+  String get rushTimeUp => 'Temps écoulé !';
+
+  @override
+  String get rushStruckOut => 'Trois erreurs !';
+
+  @override
+  String get rushPlayAgain => 'Rejouer';
+
+  @override
+  String findBestMove(String side) {
+    return 'Trouvez le meilleur coup pour les $side';
+  }
+
+  @override
+  String get puzzleCorrect => 'Correct !';
+
+  @override
+  String ratingChange(int rating, String delta) {
+    return 'Classement $rating ($delta)';
+  }
+
+  @override
+  String get puzzleNotRated => 'Déjà joué : pas reclassé.';
+
+  @override
+  String get offlinePack => 'Pack hors ligne';
+
+  @override
+  String offlinePackBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count problèmes enregistrés sur cet appareil.',
+      one: '1 problème enregistré sur cet appareil.',
+      zero:
+          'Aucun problème enregistré. Téléchargez-en pour jouer sans internet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get downloadPack => 'Télécharger 100 problèmes';
+
+  @override
+  String get playingOffline =>
+      'Hors ligne : problèmes enregistrés sur cet appareil.';
+
+  @override
+  String get puzzlesUnavailable =>
+      'Impossible de charger les problèmes du serveur.';
+
+  @override
+  String get nextPuzzle => 'Problème suivant';
+
+  @override
+  String get playOnline => 'Jouer en ligne';
+
+  @override
+  String get playOnlineBody =>
+      'Choisissez une cadence, on vous trouve un adversaire.';
+
+  @override
+  String get signInToPlayOnline =>
+      'Connectez-vous pour jouer contre d\'autres joueurs.';
+
+  @override
+  String get rated => 'Classée';
+
+  @override
+  String get casual => 'Amicale';
+
+  @override
+  String seekingOpponent(String tc) {
+    return 'Recherche d\'un adversaire · $tc';
+  }
+
+  @override
+  String get challengeFriend => 'Défier un ami';
+
+  @override
+  String get createChallenge => 'Créer le lien';
+
+  @override
+  String get challengeLinkHelp =>
+      'Envoyez ce lien à votre ami. La partie commence dès qu\'il l\'ouvre.';
+
+  @override
+  String get copyLink => 'Copier le lien';
+
+  @override
+  String get linkCopied => 'Lien copié';
+
+  @override
+  String get waitingForFriend => 'En attente de votre ami…';
+
+  @override
+  String get openChallengeHint => 'Collez un lien de défi';
+
+  @override
+  String get open => 'Ouvrir';
+
+  @override
+  String get timeControl => 'Cadence';
+
+  @override
+  String get friends => 'Amis';
+
+  @override
+  String get noFriends =>
+      'Pas encore d\'amis. Ajoutez des joueurs depuis leurs parties.';
+
+  @override
+  String get challenge => 'Défier';
+
+  @override
+  String get addFriend => 'Ajouter en ami';
+
+  @override
+  String get removeFriend => 'Retirer des amis';
+
+  @override
+  String get friendAdded => 'Ajouté à vos amis';
+
+  @override
+  String get isOnline => 'En ligne';
+
+  @override
+  String get isPlaying => 'En partie';
+
+  @override
+  String get watch => 'Regarder';
+
+  @override
+  String get watchLive => 'Parties en direct';
+
+  @override
+  String get noLiveGames => 'Personne ne joue en ce moment.';
+
+  @override
+  String get playBots => 'Jouer contre les bots';
+
+  @override
+  String incomingChallenge(String name, String tc) {
+    return '$name vous défie · $tc';
+  }
+
+  @override
+  String challengeFrom(String name) {
+    return '$name vous défie';
+  }
+
+  @override
+  String get acceptChallenge => 'Accepter';
+
+  @override
+  String get challengeGone => 'Ce défi n\'est plus disponible.';
+
+  @override
+  String get ownChallenge =>
+      'C\'est votre propre lien de défi. Envoyez-le à un ami.';
+
+  @override
+  String get abort => 'Annuler la partie';
+
+  @override
+  String get offerDraw => 'Proposer nulle';
+
+  @override
+  String get drawOfferSent => 'Nulle proposée';
+
+  @override
+  String get opponentOffersDraw => 'Votre adversaire propose nulle';
+
+  @override
+  String get opponentWantsRematch => 'Votre adversaire veut une revanche';
+
+  @override
+  String get rematchOffered => 'Revanche proposée';
+
+  @override
+  String get accept => 'Accepter';
+
+  @override
+  String get decline => 'Refuser';
+
+  @override
+  String get reconnecting => 'Reconnexion…';
+
+  @override
+  String opponentLeft(String name, int seconds) {
+    return '$name a quitté la partie. Défaite dans $seconds s sauf retour.';
+  }
+
+  @override
+  String firstMoveCountdown(int seconds) {
+    return 'Jouez votre premier coup : $seconds s';
+  }
+
+  @override
+  String get whiteWins => 'Les Blancs gagnent';
+
+  @override
+  String get blackWins => 'Les Noirs gagnent';
+
+  @override
+  String get endTimeout => 'Temps écoulé';
+
+  @override
+  String get endAgreement => 'Nulle par accord';
+
+  @override
+  String get endAbandoned => 'Abandon de connexion';
+
+  @override
+  String get gameAborted => 'Partie annulée';
+
+  @override
+  String get watching => 'Spectateur';
+
+  @override
+  String get moveRejected => 'Ce coup n\'a pas été accepté.';
+
+  @override
+  String get chat => 'Discussion';
+
+  @override
+  String get chatHint => 'Dites quelque chose de sympa';
+
+  @override
+  String get send => 'Envoyer';
+
+  @override
+  String get muteChat => 'Couper la discussion';
+
+  @override
+  String get unmuteChat => 'Afficher la discussion';
+
+  @override
+  String get chatIsMuted => 'La discussion est coupée.';
+
+  @override
+  String reportPlayer(String name) {
+    return 'Signaler $name';
+  }
+
+  @override
+  String get reportCheat => 'Triche';
+
+  @override
+  String get reportAbuse => 'Propos injurieux';
+
+  @override
+  String get reportStalling => 'Fait traîner';
+
+  @override
+  String get reportBoost => 'Manipulation du classement';
+
+  @override
+  String get reportOther => 'Autre';
+
+  @override
+  String get reportNoteHint => 'Que s\'est-il passé ? (facultatif)';
+
+  @override
+  String get reportSend => 'Envoyer le signalement';
+
+  @override
+  String get reportSent => 'Merci, nous allons vérifier.';
+
+  @override
+  String get ratingsTitle => 'Classements';
+
+  @override
+  String gamesPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parties',
+      one: '1 partie',
+    );
+    return '$_temp0';
+  }
 }
