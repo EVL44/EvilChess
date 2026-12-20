@@ -7,10 +7,14 @@ import '../../features/analyze/analyze_screen.dart';
 import '../../features/bots/bot_game_screen.dart';
 import '../../features/design_system/design_system_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/online/challenge_screen.dart';
+import '../../features/online/live_game_screen.dart';
 import '../../features/play/play_screen.dart';
 import '../../features/profile/profile_screen.dart';
+import '../../features/puzzles/online_puzzle_screen.dart';
 import '../../features/puzzles/puzzle_trainer_screen.dart';
 import '../../features/puzzles/puzzles_screen.dart';
+import '../../features/puzzles/rush_screen.dart';
 import '../../features/reports/domain/report.dart';
 import '../../features/reports/report_screen.dart';
 import '../../features/review/review_screen.dart';
@@ -31,8 +35,14 @@ abstract final class Routes {
     required String side,
     required bool takebacks,
   }) => '/play/bot/$botId?side=$side&takebacks=${takebacks ? 1 : 0}';
+  static const dailyPuzzle = '/puzzles/daily';
+  static String ratedPuzzles({String? theme}) =>
+      theme == null ? '/puzzles/rated' : '/puzzles/rated?theme=$theme';
+  static String rush(String mode) => '/puzzles/rush/$mode';
   static String puzzleSet(String filter) =>
       '/puzzles/train/${Uri.encodeComponent(filter)}';
+  static String liveGame(String id) => '/play/live/$id';
+  static String challenge(String id) => '/challenge/$id';
   static String review(String gameId) =>
       '/analyze/game/${Uri.encodeComponent(gameId)}';
 }
@@ -45,7 +55,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: Routes.home,
     routes: [
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(shell: shell),
+        builder: (context, state, shell) =>
+            LiveEventsListener(child: AppShell(shell: shell)),
         branches: [
           _branch(Routes.home, const HomeScreen()),
           StatefulShellBranch(
@@ -76,6 +87,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => const PuzzlesScreen(),
                 routes: [
                   GoRoute(
+                    path: 'daily',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) =>
+                        const OnlinePuzzleScreen(mode: OnlinePuzzleMode.daily),
+                  ),
+                  GoRoute(
+                    path: 'rated',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) => OnlinePuzzleScreen(
+                      mode: OnlinePuzzleMode.rated,
+                      theme: state.uri.queryParameters['theme'],
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'rush/:mode',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) =>
+                        RushScreen(mode: state.pathParameters['mode']!),
+                  ),
+                  GoRoute(
                     path: 'train/:filter',
                     parentNavigatorKey: _rootKey,
                     builder: (context, state) => PuzzleTrainerScreen(
@@ -94,6 +125,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: Routes.play,
                 builder: (context, state) => const PlayScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'live/:id',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) =>
+                        LiveGameScreen(gameId: state.pathParameters['id']!),
+                  ),
                   GoRoute(
                     path: 'bot/:id',
                     parentNavigatorKey: _rootKey,
@@ -114,6 +151,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           _branch(Routes.profile, const ProfileScreen()),
         ],
+      ),
+      GoRoute(
+        path: '/challenge/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) =>
+            ChallengeScreen(challengeId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: Routes.settings,

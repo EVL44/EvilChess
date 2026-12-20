@@ -17,6 +17,7 @@ import '../analysis/domain/motifs.dart';
 import '../analysis/domain/position_key.dart';
 import '../games/data/game_repository.dart';
 import 'review_controller.dart';
+import 'widgets/board_arrows.dart';
 import 'widgets/eval_bar.dart';
 import 'widgets/eval_graph.dart';
 import 'widgets/move_list.dart';
@@ -231,7 +232,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 
     // Board contents
     final fen = inRetry ? _retryFen! : state.fen!;
-    final shapes = <Shape>{};
+    final arrows = <BoardArrow>[];
     final annotations = <Square, Annotation>{};
     if (!inRetry && current != null) {
       final dest = Move.parse(current.uci);
@@ -245,16 +246,11 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       if (current.bestUci != null &&
           current.bestUci != current.uci &&
           current.classification != MoveClass.book) {
-        final best = Move.parse(current.bestUci!);
-        if (best is NormalMove) {
-          shapes.add(
-            Arrow(
-              color: const Color(0xCC16A34A),
-              orig: best.from,
-              dest: best.to,
-            ),
-          );
-        }
+        final best = BoardArrow.fromUci(
+          current.bestUci!,
+          const Color(0xCC16A34A),
+        );
+        if (best != null) arrows.add(best);
       }
     }
 
@@ -286,7 +282,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               lastMoveUci: inRetry
                   ? null
                   : (state.ply >= 0 ? game.plies[state.ply].uci : null),
-              shapes: shapes,
+              arrows: arrows,
               annotations: annotations,
               interactive: inRetry && !_retrySolved,
               onMove: retryTarget == null

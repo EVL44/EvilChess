@@ -121,6 +121,15 @@ extension DomainLabels on AppLocalizations {
     _ => botBioMalakar,
   };
 
+  /// Server rating pool (`bullet`, `blitz`, …).
+  String perf(String key) => switch (key) {
+    'bullet' => speedBullet,
+    'blitz' => speedBlitz,
+    'rapid' => speedRapid,
+    'classical' => speedClassical,
+    _ => speedOther,
+  };
+
   String gameEnd(GameEnd e) => switch (e) {
     GameEnd.checkmate => endCheckmate,
     GameEnd.stalemate => endStalemate,

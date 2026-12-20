@@ -33,16 +33,24 @@ fi
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 echo "Downloading $asset ($VERSION)..."
-curl -fsSL -o "$tmp/$asset" "$BASE/$asset"
+curl --retry 3 -fsSL -o "$tmp/$asset" "$BASE/$asset"
 mkdir -p "$tmp/x"
-# GNU tar (Git Bash on Windows) cannot read .zip archives, so use unzip there.
+# Windows ships bsdtar with ZIP support. Git Bash may shadow it with GNU tar
+# and does not always include unzip.
 case "$asset" in
-  *.zip) unzip -q "$tmp/$asset" -d "$tmp/x" ;;
+  *.zip)
+    if [[ -n "${WINDIR:-}" ]]; then
+      "$(cygpath -u "$WINDIR")/System32/tar.exe" -xf "$tmp/$asset" -C "$tmp/x"
+    else
+      unzip -q "$tmp/$asset" -d "$tmp/x"
+    fi ;;
   *)     tar -xf "$tmp/$asset" -C "$tmp/x" ;;
 esac
 
 # The archive holds one engine binary named stockfish-<os>-...; pick it.
-bin="$(find "$tmp/x" -type f -name 'stockfish*' ! -name '*.txt' ! -name '*.md' | head -n1)"
+pattern='stockfish-*'
+if [[ "$os" == windows ]]; then pattern='stockfish-*.exe'; fi
+bin="$(find "$tmp/x" -type f -name "$pattern" ! -name '*.txt' ! -name '*.md' -print -quit)"
 if [[ -z "$bin" ]]; then echo "No binary found in $asset" >&2; exit 1; fi
 
 mkdir -p "$dest"

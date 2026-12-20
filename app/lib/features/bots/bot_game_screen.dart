@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +11,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/chunky_button.dart';
 import '../../l10n/app_localizations.dart';
+import '../review/widgets/board_arrows.dart';
 import '../review/widgets/move_list.dart';
 import '../review/widgets/review_board.dart';
 import 'bot_game_controller.dart';
@@ -69,21 +68,15 @@ class _BotGameScreenState extends ConsumerState<BotGameScreen> {
     final bot = state.bot;
     final bottomSide = _flipped ? state.userSide.opposite : state.userSide;
 
-    final shapes = <Shape>{};
-    if (state.hintUci != null) {
-      final m = Move.parse(state.hintUci!);
-      if (m is NormalMove) {
-        shapes.add(
-          Arrow(color: const Color(0xCC16A34A), orig: m.from, dest: m.to),
-        );
-      }
-    }
+    final hint = state.hintUci == null
+        ? null
+        : BoardArrow.fromUci(state.hintUci!, const Color(0xCC16A34A));
 
     final board = ReviewBoard(
       fen: state.fen,
       orientation: bottomSide,
       lastMoveUci: state.plies.lastOrNull?.uci,
-      shapes: shapes,
+      arrows: [?hint],
       interactive: state.userToMove && !state.thinking,
       onMove: _ctrl.userMove,
       semanticLabel: l10n.boardLabel,

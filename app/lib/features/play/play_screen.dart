@@ -11,8 +11,9 @@ import '../../core/widgets/chunky_button.dart';
 import '../../l10n/app_localizations.dart';
 import '../bots/domain/bot.dart';
 import '../bots/widgets/bot_avatar.dart';
+import '../online/lobby.dart';
 
-/// The Play tab: pick a bot. Online play arrives in Phase 5.
+/// The Play tab: play people online, or pick a bot.
 class PlayScreen extends StatelessWidget {
   const PlayScreen({super.key});
 
@@ -42,7 +43,9 @@ class PlayScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.chooseOpponent, style: text.headlineSmall),
+                      const OnlineLobby(),
+                      const SizedBox(height: EcSpace.lg),
+                      Text(l10n.playBots, style: text.headlineSmall),
                       const SizedBox(height: EcSpace.xs),
                       Text(
                         l10n.botsSubtitle,
